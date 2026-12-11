@@ -3,10 +3,12 @@ import { EXTRA_CATEGORY, FACILITIES } from '../data/facilities.js';
 import { createSeedTickets } from '../data/seedTickets.js';
 import {
   calculateTicketStats,
+  computeQueueProportions,
   countOpenByFacility,
   filterAndSortTickets,
   formatTimestampID,
   generateTicketCode,
+  resolveSelectedTicketId,
   ticketsToCsv,
   validateBackupPayload,
 } from './ticketUtils.js';
@@ -275,5 +277,110 @@ describe('watchedOnly filter & ticketsToCsv', () => {
     expect(csv.startsWith('\uFEFFKode Tiket,')).toBe(true);
     expect(csv).toContain('"Monitor ""No Signal"", PSU berisik"');
     expect(csv).toContain('PC Workstation Lab RPL');
+  });
+
+  it('returns empty array when watchedOnly is enabled with empty watchedIds and combines with other filters', () => {
+    const seed = createSeedTickets();
+    expect(
+      filterAndSortTickets(seed, { watchedOnly: true, watchedIds: [] })
+    ).toEqual([]);
+
+    const combined = filterAndSortTickets(seed, {
+      watchedOnly: true,
+      watchedIds: ['pc-lab', 'ac-kelas'],
+      status: 'checking',
+    });
+    expect(combined.map((t) => t.code)).toEqual(['SRP-002']);
+  });
+});
+
+describe('computeQueueProportions', () => {
+  it('returns all zeros when total is zero or stats is missing', () => {
+    expect(computeQueueProportions()).toEqual({
+      total: 0,
+      reportedPct: 0,
+      checkingPct: 0,
+      resolvedPct: 0,
+    });
+    expect(
+      computeQueueProportions({ total: 0, reported: 0, checking: 0, resolved: 0 })
+    ).toEqual({
+      total: 0,
+      reportedPct: 0,
+      checkingPct: 0,
+      resolvedPct: 0,
+    });
+  });
+
+  it('keeps zero-count buckets at 0% and sums non-zero buckets to 100 via largest-remainder rounding', () => {
+    const twoBuckets = computeQueueProportions({
+      total: 3,
+      reported: 2,
+      checking: 1,
+      resolved: 0,
+    });
+    expect(twoBuckets.resolvedPct).toBe(0);
+    expect(twoBuckets.reportedPct).toBe(67);
+    expect(twoBuckets.checkingPct).toBe(33);
+    expect(
+      twoBuckets.reportedPct + twoBuckets.checkingPct + twoBuckets.resolvedPct
+    ).toBe(100);
+
+    const equalThree = computeQueueProportions({
+      total: 3,
+      reported: 1,
+      checking: 1,
+      resolved: 1,
+    });
+    expect(equalThree.reportedPct + equalThree.checkingPct + equalThree.resolvedPct).toBe(
+      100
+    );
+    expect([equalThree.reportedPct, equalThree.checkingPct, equalThree.resolvedPct].sort()).toEqual([
+      33, 33, 34,
+    ]);
+
+    const seedStats = computeQueueProportions({
+      total: 4,
+      reported: 2,
+      checking: 1,
+      resolved: 1,
+    });
+    expect(seedStats).toEqual({
+      total: 4,
+      reportedPct: 50,
+      checkingPct: 25,
+      resolvedPct: 25,
+    });
+
+    const sixTotal = computeQueueProportions({
+      total: 6,
+      reported: 1,
+      checking: 2,
+      resolved: 3,
+    });
+    expect(sixTotal).toEqual({
+      total: 6,
+      reportedPct: 17,
+      checkingPct: 33,
+      resolvedPct: 50,
+    });
+  });
+});
+
+describe('resolveSelectedTicketId', () => {
+  const sample = createSeedTickets();
+
+  it('preserves currentSelectedId when present in filtered tickets', () => {
+    expect(resolveSelectedTicketId(sample, 'tkt-seed-003')).toBe('tkt-seed-003');
+  });
+
+  it('falls back to first ticket id when currentSelectedId is missing, null, or filtered out', () => {
+    expect(resolveSelectedTicketId(sample, null)).toBe('tkt-seed-001');
+    expect(resolveSelectedTicketId(sample, 'tkt-deleted')).toBe('tkt-seed-001');
+  });
+
+  it('returns null when ticket list is empty or non-array', () => {
+    expect(resolveSelectedTicketId([], 'tkt-seed-001')).toBeNull();
+    expect(resolveSelectedTicketId(null, 'tkt-seed-001')).toBeNull();
   });
 });

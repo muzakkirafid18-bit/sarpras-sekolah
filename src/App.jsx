@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   LayoutGrid,
   ClipboardList,
@@ -68,6 +68,7 @@ export default function App() {
   const [mode, setMode] = useState('student');
   const [adminLoginOpen, setAdminLoginOpen] = useState(false);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [selectedTicketId, setSelectedTicketId] = useState(null);
   const [reportModal, setReportModal] = useState({
     open: false,
     facilityId: FACILITIES[0]?.id || 'pc-lab',
@@ -225,7 +226,7 @@ export default function App() {
         scrollToElement('sarpras-tickets');
       }
     },
-    [handleOpenReport, scrollToElement]
+    [handleOpenReport, handleRequestModeChange, scrollToElement]
   );
 
   const handleCreateTicket = useCallback(
@@ -244,6 +245,9 @@ export default function App() {
       const expectedCode = generateTicketCode(tickets);
       try {
         const created = await addTicket(payload);
+        if (created?.id) {
+          setSelectedTicketId(created.id);
+        }
         setFilters((prev) => ({
           ...prev,
           status: prev.status === 'resolved' ? 'all' : prev.status,
@@ -317,6 +321,10 @@ export default function App() {
   const handleUndoDelete = useCallback(async () => {
     if (!toast?.undoTicket) return;
     await restoreTicket(toast.undoTicket);
+    const restoredId = toast.undoTicket.ticket?.id || toast.undoTicket.id;
+    if (restoredId) {
+      setSelectedTicketId(restoredId);
+    }
     const code =
       toast.undoTicket.ticket?.code || toast.undoTicket.code || 'Tiket';
     dismissToast();
@@ -354,8 +362,30 @@ export default function App() {
               onModeChange={handleRequestModeChange}
               stats={stats}
               activeStatus={filters.status}
+              activeFacilityId={filters.facilityId}
+              activeUrgency={filters.urgency}
+              watchedOnly={filters.watchedOnly}
+              watchedCount={watchedFacilities.length}
+              openCountByFacility={openCountByFacility}
+              facilities={FACILITIES}
+              extraCategory={EXTRA_CATEGORY}
               onSelectStatus={(nextStatus) =>
                 setFilters((prev) => ({ ...prev, status: nextStatus }))
+              }
+              onSelectFacility={(nextFacilityId) =>
+                setFilters((prev) => ({ ...prev, facilityId: nextFacilityId }))
+              }
+              onToggleUrgencyHigh={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  urgency: prev.urgency === 'high' ? 'all' : 'high',
+                }))
+              }
+              onToggleWatchedOnly={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  watchedOnly: !prev.watchedOnly,
+                }))
               }
               onOpenReport={() =>
                 handleOpenReport(FACILITIES[0]?.id || 'pc-lab', 'medium')
@@ -385,7 +415,8 @@ export default function App() {
                 extraCategory={EXTRA_CATEGORY}
                 mode={mode}
                 filters={filters}
-                watchedIds={watchedFacilities}
+                selectedTicketId={selectedTicketId}
+                onSelectTicket={setSelectedTicketId}
                 onFiltersChange={setFilters}
                 onResetFilters={() => setFilters(INITIAL_FILTERS)}
                 onUpdateStatus={handleUpdateStatus}
@@ -468,7 +499,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleUndoDelete}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-white bg-white px-3 py-1 font-['Martian_Mono',ui-monospace,monospace] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#14171c] transition-opacity hover:opacity-90 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-white bg-white px-3 py-2 font-['Martian_Mono',ui-monospace,monospace] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#14171c] transition-opacity hover:opacity-90 cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>Urungkan</span>
@@ -479,7 +510,7 @@ export default function App() {
                 type="button"
                 onClick={dismissToast}
                 aria-label="Tutup notifikasi"
-                className="grid h-9 w-9 place-items-center text-white/70 transition-colors hover:text-white cursor-pointer"
+                className="grid h-11 w-11 place-items-center text-white/70 transition-colors hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -433,3 +433,80 @@ export function ticketsToCsv(tickets = []) {
 
   return `\uFEFF${headers.map(escapeCsvCell).join(',')}\r\n${rows.join('\r\n')}`;
 }
+
+/**
+ * Compute integer percentages for Dilaporkan / Dicek / Selesai segments
+ * using largest-remainder rounding so non-zero buckets always sum to 100
+ * when total > 0 and 0-count buckets always remain 0%.
+ */
+export function computeQueueProportions(stats = {}) {
+  const reported = Math.max(0, Number(stats?.reported) || 0);
+  const checking = Math.max(0, Number(stats?.checking) || 0);
+  const resolved = Math.max(0, Number(stats?.resolved) || 0);
+  const bucketSum = reported + checking + resolved;
+  const rawTotal = stats?.total !== undefined ? Math.max(0, Number(stats.total) || 0) : bucketSum;
+
+  if (rawTotal <= 0 || bucketSum <= 0) {
+    return {
+      total: rawTotal,
+      reportedPct: 0,
+      checkingPct: 0,
+      resolvedPct: 0,
+    };
+  }
+
+  const buckets = [
+    { key: 'reportedPct', count: reported, index: 0 },
+    { key: 'checkingPct', count: checking, index: 1 },
+    { key: 'resolvedPct', count: resolved, index: 2 },
+  ];
+
+  let floorSum = 0;
+  const entries = buckets.map((b) => {
+    if (b.count === 0) {
+      return { ...b, pct: 0, remainder: -1 };
+    }
+    const exact = (b.count / bucketSum) * 100;
+    const floored = Math.floor(exact);
+    floorSum += floored;
+    return { ...b, pct: floored, remainder: exact - floored };
+  });
+
+  let remaining = 100 - floorSum;
+  if (remaining > 0) {
+    const candidates = entries
+      .filter((e) => e.count > 0)
+      .sort((a, b) => {
+        if (b.remainder !== a.remainder) return b.remainder - a.remainder;
+        return a.index - b.index;
+      });
+    for (let i = 0; i < remaining && candidates.length > 0; i += 1) {
+      candidates[i % candidates.length].pct += 1;
+    }
+  }
+
+  return {
+    total: rawTotal,
+    reportedPct: entries[0].pct,
+    checkingPct: entries[1].pct,
+    resolvedPct: entries[2].pct,
+  };
+}
+
+/**
+ * Resolve the currently selected ticket ID synchronously against the visible list.
+ * Keeps currentSelectedId if still present; otherwise falls back to the first ticket or null.
+ */
+export function resolveSelectedTicketId(tickets = [], currentSelectedId = null) {
+  if (!Array.isArray(tickets) || tickets.length === 0) {
+    return null;
+  }
+  if (
+    currentSelectedId !== null &&
+    currentSelectedId !== undefined &&
+    tickets.some((ticket) => ticket && ticket.id === currentSelectedId)
+  ) {
+    return currentSelectedId;
+  }
+  return tickets[0]?.id ?? null;
+}
