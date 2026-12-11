@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="SARPRAS Monogram">
+  <rect x="0" y="0" width="128" height="128" fill="#14171c" />
+  <rect x="10" y="10" width="108" height="108" fill="none" stroke="#e4e9ed" stroke-width="2" stroke-opacity="0.28" />
+  <!-- Architectural S Monogram (zero rounded corners) -->
+  <path
+    d="M34 30 H94 V44 H48 V57 H94 V98 H34 V84 H80 V71 H34 Z"
+    fill="#e4e9ed"
+  />
+  <!-- Precision index mark -->
+  <rect x="84" y="18" width="10" height="6" fill="#e0322b" />
+  <rect x="34" y="104" width="60" height="2" fill="#e4e9ed" fill-opacity="0.45" />
+</svg>

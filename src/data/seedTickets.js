@@ -1,0 +1,78 @@
+export function createSeedTickets() {
+  return [
+    {
+      id: 'tkt-seed-001',
+      code: 'SRP-001',
+      facilityId: 'pc-lab',
+      title: 'PC Workstation No Signal & Kipas PSU Berbunyi Keras',
+      room: 'Lab RPL 1 · Meja 04',
+      reporter: 'Raka Pratama (XI RPL 1)',
+      urgency: 'high',
+      status: 'reported',
+      description:
+        'Saat dinyalakan lampu indikator menyala sebentar lalu monitor menampilkan No Signal. Terdengar bunyi getar keras dari bagian belakang casing.',
+      photoBefore: null,
+      photoAfter: null,
+      technicianNote: '',
+      createdAt: '2026-12-11T01:15:00.000Z',
+      updatedAt: '2026-12-11T01:15:00.000Z',
+      resolvedAt: null,
+    },
+    {
+      id: 'tkt-seed-002',
+      code: 'SRP-002',
+      facilityId: 'ac-kelas',
+      title: 'AC Split Unit Depan Meneteskan Air ke Dekat Stop Kontak',
+      room: 'XI RPL 2',
+      reporter: 'Nadia Kusuma (XI RPL 2)',
+      urgency: 'high',
+      status: 'checking',
+      description:
+        'Air menetes cukup deras dari sisi kanan unit indoor AC dan mengenai dinding tepat di atas colokan listrik papan tulis.',
+      photoBefore: null,
+      photoAfter: null,
+      technicianNote:
+        'Teknisi sudah mematikan MCB AC dan mengecek saluran drainase yang tersumbat. Penggantian selang pembuangan dijadwalkan pukul 14.00 WIB.',
+      createdAt: '2026-12-10T03:40:00.000Z',
+      updatedAt: '2026-12-10T06:20:00.000Z',
+      resolvedAt: null,
+    },
+    {
+      id: 'tkt-seed-003',
+      code: 'SRP-003',
+      facilityId: 'router-lab',
+      title: 'Switch Port 09–16 Putus-Nyambung Saat Praktik Laravel',
+      room: 'Lab Jaringan',
+      reporter: 'Bagas Saputra (XII RPL 1)',
+      urgency: 'medium',
+      status: 'reported',
+      description:
+        'Deretan meja baris kedua sering kehilangan koneksi LAN setiap 5–10 menit, indikator lampu port di rack switch berkedip oranye.',
+      photoBefore: null,
+      photoAfter: null,
+      technicianNote: '',
+      createdAt: '2026-12-10T02:05:00.000Z',
+      updatedAt: '2026-12-10T02:05:00.000Z',
+      resolvedAt: null,
+    },
+    {
+      id: 'tkt-seed-004',
+      code: 'SRP-004',
+      facilityId: 'proyektor',
+      title: 'Tampilan Proyektor Kekuningan & Port HDMI Plafon Longgar',
+      room: 'Ruang Teori 04',
+      reporter: 'Siti Rahmawati (X RPL 2)',
+      urgency: 'low',
+      status: 'resolved',
+      description:
+        'Warna slide tampil kekuningan dan gambar hilang setiap kabel HDMI tersenggol sedikit di meja guru.',
+      photoBefore: null,
+      photoAfter: null,
+      technicianNote:
+        'Kabel HDMI 5m diganti unit baru dengan pengunci konektor dan filter udara proyektor sudah dibersihkan. Tampilan normal.',
+      createdAt: '2026-12-08T01:30:00.000Z',
+      updatedAt: '2026-12-09T04:10:00.000Z',
+      resolvedAt: '2026-12-09T04:10:00.000Z',
+    },
+  ];
+}

@@ -1,0 +1,20 @@
+{
+  "name": "SARPRAS — Tiket Pengaduan Fasilitas Sekolah",
+  "short_name": "SARPRAS",
+  "description": "Sistem pengaduan dan pemantauan perbaikan fasilitas sarana prasarana sekolah (SMK RPL).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e4e9ed",
+  "theme_color": "#e4e9ed",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
