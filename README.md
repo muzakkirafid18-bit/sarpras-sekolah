@@ -4,6 +4,14 @@ Aplikasi Web PWA untuk pelaporan dan pemantauan perbaikan sarana & prasarana sek
 
 Dibangun dengan **React 19 + Vite + Tailwind CSS v4 + Supabase (PostgreSQL, Storage, Auth, Realtime)** dan desain studio editorial bergaya *depth-carousel* (`Archivo` + `Martian Mono`, sudut kotak `0px`).
 
+- **Live Demo (Vercel + Supabase Cloud):** https://sarpras-sekolah-nu.vercel.app
+
+## Mencoba Aplikasi (Akun Demo Admin)
+- **Mode Siswa:** Bisa langsung dicoba tanpa login untuk melihat katalog 5 fasilitas sekolah, mengirim laporan kerusakan + foto kamera HP, dan memantau progres tiket secara *realtime*.
+- **Mode Admin Sarpras:** Klik tab **`02 Mode Admin Sarpras`** lalu masuk dengan akun demo berikut:
+  - **Email:** `admin@sarpras.id`
+  - **Password:** `admin180820`
+
 ## Fitur Utama
 - **Hero Katalog 5 Fasilitas Sekolah (Studio Depth-Carousel):** Drag sideways, panah, keyboard, tick mark, atau klik alat di belakang untuk memilih fasilitas, lengkap dengan `<dialog>` **Detail Alat** & tombol pantau favorit.
 - **Mode Siswa (Lapor & Pantau):** Form pelaporan cepat lengkap dengan **kamera HP langsung (`capture="environment"`)** & kompresi foto otomatis, filter fasilitas/status/urgensi/dipantau, dan progress bar 3 tahap (`01 Dilaporkan → 02 Dicek → 03 Selesai`).

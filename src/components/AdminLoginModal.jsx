@@ -84,6 +84,30 @@ export default function AdminLoginModal({ open, onClose, onLogin }) {
           mengubah status perbaikan, menulis catatan teknisi, dan mengunggah foto bukti selesai.
         </p>
 
+        {/* Public Demo Credentials Box */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#14171c]/15 bg-[#e6ebef]/80 px-3.5 py-2.5">
+          <div className="min-w-0 font-['Martian_Mono',ui-monospace,monospace] text-[10px] leading-[1.55] text-[#14171c]">
+            <p className="uppercase tracking-[0.08em] text-[#4f5762]">Akun Demo Penguji</p>
+            <p className="truncate">
+              Email: <strong>admin@sarpras.id</strong>
+            </p>
+            <p className="truncate">
+              Pass: <strong>admin180820</strong>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setEmail('admin@sarpras.id');
+              setPassword('admin180820');
+              setError('');
+            }}
+            className="min-h-[38px] shrink-0 border border-[#14171c] bg-white px-3 py-1.5 font-['Martian_Mono',ui-monospace,monospace] text-[10px] font-medium uppercase tracking-[0.08em] text-[#14171c] transition-colors hover:bg-[#14171c] hover:text-white cursor-pointer"
+          >
+            Isi Otomatis
+          </button>
+        </div>
+
         {error && (
           <div className="flex items-start gap-2 border border-[#e0322b] bg-[#e0322b]/[0.07] px-3 py-2.5 text-[12.5px] text-[#e0322b]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
