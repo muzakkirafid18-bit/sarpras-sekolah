@@ -185,7 +185,7 @@ export default function TicketList({
               type="search"
               value={safeFilters.search}
               onChange={(e) => updateFilter('search', e.target.value)}
-              placeholder="Cari kode SRP-001, judul, ruangan, pelapor..."
+              placeholder="Cari kode, judul, ruangan..."
               className="min-h-[44px] w-full border border-[#14171c]/20 bg-white pr-11 pl-10 text-[16px] text-[#14171c] placeholder:text-[#4f5762]/70 focus:border-[#14171c] focus:outline-none sm:text-[13.5px]"
             />
             {safeFilters.search && (

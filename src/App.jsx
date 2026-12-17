@@ -46,7 +46,9 @@ export default function App() {
     watchedFacilities,
     loading: ticketsLoading,
     syncError,
+    usingLocalFallback,
     isCloudConnected,
+    retryCloudSync,
     addTicket,
     updateTicket,
     updateTicketStatus,
@@ -398,8 +400,26 @@ export default function App() {
             />
 
             {syncError && (
-              <div className="border border-[#e0322b] bg-[#e0322b]/[0.08] px-4 py-3 text-[13px] text-[#e0322b]">
-                {syncError}
+              <div
+                role="status"
+                className="flex flex-col gap-3 border border-[#14171c]/20 bg-[#f9fafb]/90 px-4 py-3.5 text-[13px] text-[#14171c] sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0">
+                  <p className="font-['Martian_Mono',ui-monospace,monospace] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#b45309]">
+                    {usingLocalFallback ? 'Mode Demo Lokal Aktif' : 'Koneksi Database'}
+                  </p>
+                  <p className="mt-0.5 text-[13px] leading-[1.45] text-[#4f5762]">
+                    {syncError}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={retryCloudSync}
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#14171c] bg-white px-3.5 py-2 font-['Martian_Mono',ui-monospace,monospace] text-[10px] font-medium uppercase tracking-[0.08em] text-[#14171c] transition-colors hover:bg-[#14171c] hover:text-white cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Coba Sambungkan</span>
+                </button>
               </div>
             )}
 
@@ -561,7 +581,7 @@ export default function App() {
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="font-['Martian_Mono',ui-monospace,monospace] text-[9px] font-medium uppercase tracking-[0.06em]">
-              + Lapor
+              Lapor
             </span>
           </button>
 

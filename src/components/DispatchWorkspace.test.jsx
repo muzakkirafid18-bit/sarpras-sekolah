@@ -89,7 +89,7 @@ describe('WorkspaceBar (SSR)', () => {
     expect(html).toContain('data-testid="mode-switch-student"');
     expect(html).toContain('data-testid="mode-switch-admin"');
     expect(html).toContain('data-testid="btn-open-report"');
-    expect(html).toContain('+ Lapor');
+    expect(html).toContain('>Lapor<');
     expect(html).toContain('data-testid="btn-export-csv"');
     expect(html).toContain('Export CSV');
     expect(html).toContain('data-testid="btn-open-backup"');

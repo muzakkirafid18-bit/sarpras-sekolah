@@ -184,7 +184,7 @@ export default function WorkspaceBar({
               className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 bg-[#14171c] px-4 py-2 font-['Martian_Mono',ui-monospace,monospace] text-[10.5px] font-medium uppercase tracking-[0.09em] text-white transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#14171c] sm:flex-none cursor-pointer"
             >
               <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>+ Lapor</span>
+              <span>Lapor</span>
             </button>
 
             {onExportCsv && (
@@ -325,7 +325,7 @@ export default function WorkspaceBar({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSelectStatus?.(nextStatus)}
-                    className={`inline-flex min-h-[44px] items-center justify-between gap-2 border px-2.5 py-1.5 text-left font-['Martian_Mono',ui-monospace,monospace] text-[10px] uppercase tracking-[0.06em] transition-colors cursor-pointer sm:justify-start ${
+                    className={`inline-flex min-h-[44px] items-center justify-between gap-1.5 border px-2 py-1.5 text-left font-['Martian_Mono',ui-monospace,monospace] text-[9.5px] uppercase tracking-[0.04em] transition-colors cursor-pointer sm:justify-start sm:gap-2 sm:px-2.5 sm:text-[10px] sm:tracking-[0.06em] ${
                       isSelected
                         ? 'border-[#14171c] bg-[#14171c] text-white'
                         : 'border-[#14171c]/18 bg-white/80 text-[#14171c] hover:border-[#14171c]'
@@ -340,7 +340,7 @@ export default function WorkspaceBar({
                             : ''
                         }`}
                       />
-                      <span className="truncate">{item.label}</span>
+                      <span className="whitespace-nowrap">{item.label}</span>
                     </span>
                     <span
                       className={`shrink-0 font-semibold ${
@@ -348,9 +348,9 @@ export default function WorkspaceBar({
                       }`}
                     >
                       {item.count}
-                      {item.pct !== null && safeStats.total > 0
-                        ? `·${item.pct}%`
-                        : ''}
+                      {item.pct !== null && safeStats.total > 0 && (
+                        <span className="hidden sm:inline">·{item.pct}%</span>
+                      )}
                     </span>
                   </button>
                 );
@@ -365,7 +365,7 @@ export default function WorkspaceBar({
           aria-label="Filter visual berdasarkan fasilitas sekolah"
           className="border-t border-[#14171c]/12 bg-[#e6ebef]/45 p-2.5 sm:p-3"
         >
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:grid-cols-8">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {/* 00 Semua */}
             <button
               type="button"

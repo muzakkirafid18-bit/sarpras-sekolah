@@ -132,7 +132,7 @@ const HERO_CSS = `
 .fl-price strong{font-weight:500;color:var(--ink)}
 .fl-actions{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .fl .fl-quick,.fl .fl-buy,.fl .fl-qbuy{text-align:center;font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.fl .fl-quick,.fl .fl-buy{height:38px;display:grid;place-items:center}
+.fl .fl-quick,.fl .fl-buy{height:44px;display:grid;place-items:center}
 .fl .fl-line{border:1px solid var(--ink);transition:background .18s,color .18s}
 @media (hover:hover){ .fl .fl-line:hover{background:var(--ink);color:#fff} }
 
@@ -148,7 +148,7 @@ const HERO_CSS = `
 @media (hover:hover){ .fl-tick:hover::after{opacity:.8} }
 .fl-tick[aria-current="true"]::after{height:2px;opacity:1}
 .fl-arrows{display:flex;gap:6px}
-.fl .fl-arrow{width:36px;height:36px;display:grid;place-items:center}
+.fl .fl-arrow{width:42px;height:42px;display:grid;place-items:center}
 .fl-arrow svg{width:13px;height:13px}
 .fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
@@ -192,19 +192,20 @@ const HERO_CSS = `
   .fl-links,.fl-locale,.fl-eyebrow,.fl-side,.fl-hint,.fl-stage::before,.fl-col::before,.fl-col::after{display:none}
   .fl-nav{grid-template-columns:1fr auto}
   .fl-tools{gap:14px}
-  .fl-stage{inset:0 0 auto 0;height:62cqh}
-  .fl-col{top:calc(62cqh + 8px);bottom:auto;right:var(--m);width:auto}
+  .fl-tools button{min-height:40px}
+  .fl-stage{inset:0 0 auto 0;height:52cqh}
+  .fl-col{top:calc(52cqh + 8px);bottom:auto;right:var(--m);width:auto}
   .fl-h1{margin:0;font-size:min(7.8cqw,4.4cqh)}
-  .fl-card{margin-top:58px;flex:none;padding:8px;display:grid;grid-template-columns:76px 1fr;column-gap:12px;align-items:center}
+  .fl-card{margin-top:62px;flex:none;padding:10px;display:grid;grid-template-columns:76px 1fr;column-gap:12px;align-items:center}
   .fl-tile{width:76px;height:76px;min-height:0}
-  .fl .fl-fav{right:0;top:0;width:28px;height:28px}
-  .fl-fav svg{width:13px;height:13px}
+  .fl .fl-fav{right:0;top:0;width:36px;height:36px}
+  .fl-fav svg{width:15px;height:15px}
   .fl-info{padding:0}
   .fl-name{font-size:15px}
   .fl-price{margin-top:4px;font-size:10.5px}
-  .fl-actions{grid-column:1/-1;margin-top:8px}
-  .fl-ctrl{right:auto;left:var(--m);bottom:auto;top:calc(62cqh + 8px + 2.04 * min(7.8cqw,4.4cqh) + 11px);flex-direction:row-reverse;gap:14px}
-  .fl-fig{left:36%;bottom:6%;height:56%}
+  .fl-actions{grid-column:1/-1;margin-top:10px}
+  .fl-ctrl{right:auto;left:var(--m);bottom:auto;top:calc(52cqh + 8px + 2.04 * min(7.8cqw,4.4cqh) + 10px);flex-direction:row-reverse;gap:14px}
+  .fl-fig{left:36%;bottom:4%;height:68%}
 }
 @container (width < 360px){ .fl-count{display:none} }
 
